@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quora — Edit Post</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/posts" class="navbar-brand">
+      <div class="logo-mark">Q</div>
+      <span class="logo-text">Quora</span>
+    </a>
+  </nav>
+
+  <div class="page-container">
+    <a href="/posts/<%= post.id %>" class="back-link">← Back to Post</a>
+
+    <div class="form-card">
+      <h2 class="form-title">Edit Post</h2>
+      <p class="form-subtitle">Update your content below — changes are immediate.</p>
+
+      <!-- Author chip (read-only) -->
+      <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1.5rem;padding:.75rem 1rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);">
+        <div class="avatar" style="width:32px;height:32px;font-size:.8rem;"><%= post.username.charAt(0) %></div>
+        <div>
+          <div class="post-username"><%= post.username %></div>
+          <div style="font-size:.75rem;color:var(--text-muted);">Author · cannot be changed</div>
+        </div>
+      </div>
+
+      <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+        <div class="form-group">
+          <label class="form-label" for="content">Your Post</label>
+          <textarea
+            class="form-textarea"
+            id="content"
+            name="content"
+            required
+          ><%= post.content %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">
+            <span class="btn-icon">✦</span> Save Changes
+          </button>
+          <a href="/posts/<%= post.id %>" class="btn btn-outline btn-lg">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

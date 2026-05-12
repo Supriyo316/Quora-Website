@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quora — <%= post.username %>'s Post</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/posts" class="navbar-brand">
+      <div class="logo-mark">Q</div>
+      <span class="logo-text">Quora</span>
+    </a>
+    <div class="navbar-actions">
+      <a href="/posts/new" class="btn btn-primary">
+        <span class="btn-icon">＋</span> New Post
+      </a>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <a href="/posts" class="back-link">← Back to Feed</a>
+
+    <div class="show-card">
+      <div class="post-meta">
+        <div class="avatar"><%= post.username.charAt(0) %></div>
+        <div>
+          <div class="post-username"><%= post.username %></div>
+        </div>
+      </div>
+
+      <p class="post-content"><%= post.content %></p>
+
+      <div class="show-meta-row">
+        <span class="meta-chip">🆔 <%= post.id %></span>
+      </div>
+
+      <div class="show-actions">
+        <a href="/posts/<%= post.id %>/edit" class="btn btn-primary">
+          <span>✏️</span> Edit Post
+        </a>
+        <form method="post" action="/posts/<%= post.id %>?_method=DELETE" class="inline-form">
+          <button class="btn btn-danger" type="submit" onclick="return confirm('Delete this post?')">
+            <span>🗑</span> Delete
+          </button>
+        </form>
+        <a href="/posts" class="btn btn-outline">← All Posts</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
