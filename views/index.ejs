@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quora — All Posts</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/posts" class="navbar-brand">
+      <div class="logo-mark">Q</div>
+      <span class="logo-text">Quora</span>
+    </a>
+    <div class="navbar-actions">
+      <a href="/posts/new" class="btn btn-primary btn-lg">
+        <span class="btn-icon">✦</span> Ask Question
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Community Feed</h1>
+      <p>Explore questions and answers shared by the community.</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="cta-bar">
+      <span class="posts-count"><%= posts.length %> post<%= posts.length !== 1 ? 's' : '' %> shared</span>
+      <a href="/posts/new" class="btn btn-primary">
+        <span class="btn-icon">＋</span> New Post
+      </a>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">
+        <span class="empty-icon">💬</span>
+        <h3>No posts yet</h3>
+        <p>Be the first to share something with the community.</p>
+      </div>
+    <% } %>
+
+    <% for(let post of posts) { %>
+      <div class="post-card">
+        <div class="post-meta">
+          <div class="avatar"><%= post.username.charAt(0) %></div>
+          <div>
+            <div class="post-username">
+              <%= post.username %> <span>· just now</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="post-content"><%= post.content %></p>
+
+        <div class="post-actions">
+          <a href="/posts/<%= post.id %>" class="btn btn-outline">
+            <span>👁</span> View
+          </a>
+          <a href="/posts/<%= post.id %>/edit" class="btn btn-outline">
+            <span>✏️</span> Edit
+          </a>
+          <form method="post" action="/posts/<%= post.id %>?_method=DELETE" class="inline-form">
+            <button class="btn btn-danger" type="submit" onclick="return confirm('Delete this post?')">
+              <span>🗑</span> Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    <% } %>
+  </div>
+
+</body>
+</html>
